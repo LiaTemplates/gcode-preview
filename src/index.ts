@@ -78,6 +78,10 @@ class GCodePreviewElement extends HTMLElement {
     this.root.addEventListener('keydown', (e) => e.stopPropagation())
     this.bar.addEventListener('input', (e) => this.onInput(e.target as HTMLInputElement))
     this.bar.addEventListener('click', (e) => this.onClick(e.target as HTMLElement))
+    this.addEventListener('fullscreenchange', () => {
+      const button = this.bar.querySelector('button[name="fullscreen"]')
+      if (button) button.textContent = this.fullscreenLabel()
+    })
     this.addEventListener('dragover', (e) => {
       if (this.flag('allowDragNDrop')) e.preventDefault()
     })
@@ -229,8 +233,12 @@ class GCodePreviewElement extends HTMLElement {
       ${this.checkbox('singleLayerMode', 'Single layer', p.singleLayerMode)}
       <button type="button" name="animate">▶ Animate</button>
       <button type="button" name="reset">Reset view</button>
-      <button type="button" name="fullscreen">Fullscreen</button>`
+      <button type="button" name="fullscreen">${this.fullscreenLabel()}</button>`
     this.updateStatus()
+  }
+
+  private fullscreenLabel() {
+    return document.fullscreenElement === this ? 'Exit fullscreen' : 'Fullscreen'
   }
 
   private checkbox(name: string, label: string, checked: boolean) {
