@@ -1,6 +1,6 @@
 {
   "name": "lia-gcode-preview",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "LiaScript template for gcode-preview: 3D preview of G-code toolpaths for 3D printing and CNC",
   "license": "Unlicense",
   "author": "André Dietrich",

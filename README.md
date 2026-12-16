@@ -3,7 +3,7 @@ author:   André Dietrich
 
 email:    LiaScript@web.de
 
-version:  0.1.1
+version:  0.1.2
 
 language: en
 
@@ -19,7 +19,10 @@ attribute: [gcode-preview](https://github.com/xyz-tools/gcode-preview)
 @GCODE.preview: @GCODE.previewWithParams(style="height: 60vh",```@0```)
 
 @GCODE.previewWithParams
-<gcode-preview @0 code="@1"></gcode-preview>
+<script run-once="true" modify="false" style="display: block">
+const code = `@'1`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+`HTML: <gcode-preview @0 code="${code}"></gcode-preview>`
+</script>
 @end
 
 @GCODE.eval: @GCODE.evalWithParams(animate)
@@ -84,7 +87,7 @@ You can also copy the definitions from the last slide into the header of your ow
 
    or use a specific version, so your course stays stable:
 
-   `import: https://raw.githubusercontent.com/LiaTemplates/gcode-preview/0.1.1/README.md`
+   `import: https://raw.githubusercontent.com/LiaTemplates/gcode-preview/0.1.2/README.md`
 
 2. Copy the definitions into your project.
 
@@ -166,9 +169,6 @@ G1 X42 Y42 E10
 G0 X100 Y100 Z20.2
 G1 X42 Y42 E10
 ```
-
-> The G-code of `@GCODE.preview` and `@GCODE.previewWithParams` must not contain a double quote `"`.
-> For such code use `@GCODE.eval` or `@GCODE.load`.
 
     --{{1}}--
 You can pass most of the library's options as attributes, see the next slide.
@@ -383,12 +383,15 @@ The macros only create `gcode-preview` elements.
 The element itself is a web component in [`src/index.ts`](https://github.com/LiaTemplates/gcode-preview/blob/main/src/index.ts), bundled with the library into `dist/index.js`.
 
 ```` html
-script:   https://raw.githubusercontent.com/LiaTemplates/gcode-preview/0.1.1/dist/index.js
+script:   https://raw.githubusercontent.com/LiaTemplates/gcode-preview/0.1.2/dist/index.js
 
 @GCODE.preview: @GCODE.previewWithParams(style="height: 60vh",```@0```)
 
 @GCODE.previewWithParams
-<gcode-preview @0 code="@1"></gcode-preview>
+<script run-once="true" modify="false" style="display: block">
+const code = `@'1`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+`HTML: <gcode-preview @0 code="${code}"></gcode-preview>`
+</script>
 @end
 
 @GCODE.eval: @GCODE.evalWithParams(animate)
