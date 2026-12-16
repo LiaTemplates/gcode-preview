@@ -1,18 +1,20 @@
 {
   "name": "lia-gcode-preview",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "description": "LiaScript template for gcode-preview: 3D preview of G-code toolpaths for 3D printing and CNC",
+  "license": "Unlicense",
+  "author": "André Dietrich",
   "scripts": {
-    "build": "npx parcel build src/index.ts",
-    "watch": "npx parcel serve src/index.html --open",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "parcel build src/index.ts",
+    "watch": "parcel serve src/index.html --open"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
-    "gcode-preview": "^2.17.0"
+    "gcode-preview": "^2.18.0"
   },
   "devDependencies": {
-    "parcel": "^2.12.0"
+    "parcel": "^2.16.4"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
   }
 }
